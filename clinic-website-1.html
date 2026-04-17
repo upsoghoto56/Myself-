@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedCare Clinic — General Medical & Dental Care</title>
+<meta name="description" content="Trusted General Medical & Dental Clinic. Expert doctors, modern facilities, and patient-first care. Book your appointment via WhatsApp today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1f3d;
+    --blue: #1565c0;
+    --blue-light: #1e88e5;
+    --teal: #00897b;
+    --teal-light: #26a69a;
+    --white: #ffffff;
+    --off-white: #f7f9fc;
+    --light-gray: #edf2f7;
+    --mid-gray: #90a4ae;
+    --text-dark: #0d1b2a;
+    --text-body: #37474f;
+    --whatsapp: #25d366;
+    --whatsapp-dark: #128c7e;
+    --accent: #e3f2fd;
+    --shadow-sm: 0 2px 12px rgba(10,31,61,0.07);
+    --shadow-md: 0 8px 32px rgba(10,31,61,0.12);
+    --shadow-lg: 0 20px 60px rgba(10,31,61,0.16);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-body);
+    background: var(--white);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  h1,h2,h3,h4 { font-family: 'Playfair Display', serif; color: var(--navy); line-height: 1.25; }
+
+  img { display: block; width: 100%; object-fit: cover; }
+
+  a { text-decoration: none; color: inherit; }
+
+  section { padding: 90px 0; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(10,31,61,0.08);
+    padding: 0 24px;
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 20px;
+  }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--navy); }
+  .logo-sub { font-size: 0.7rem; color: var(--mid-gray); font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; display: block; }
+
+  nav { display: flex; gap: 32px; }
+  nav a { font-size: 0.88rem; font-weight: 500; color: var(--text-body); transition: var(--transition); letter-spacing: 0.02em; }
+  nav a:hover { color: var(--blue); }
+
+  .header-cta {
+    background: var(--whatsapp);
+    color: white; font-weight: 600; font-size: 0.85rem;
+    padding: 10px 20px; border-radius: 50px;
+    display: flex; align-items: center; gap: 8px;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .header-cta:hover { background: var(--whatsapp-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,211,102,0.35); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: var(--transition); }
+
+  .mobile-nav {
+    display: none;
+    position: fixed; top: 70px; left: 0; right: 0;
+    background: white; border-bottom: 1px solid var(--light-gray);
+    padding: 20px 24px; flex-direction: column; gap: 16px; z-index: 999;
+    box-shadow: var(--shadow-md);
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { font-size: 1rem; font-weight: 500; color: var(--text-dark); padding: 8px 0; border-bottom: 1px solid var(--light-gray); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden; padding-top: 70px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-bg img {
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: center 30%;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(110deg, rgba(10,31,61,0.88) 0%, rgba(10,31,61,0.65) 50%, rgba(10,31,61,0.3) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(8px);
+    color: white; font-size: 0.8rem; font-weight: 500;
+    padding: 8px 16px; border-radius: 50px; margin-bottom: 24px;
+    letter-spacing: 0.05em;
+  }
+  .hero-badge span { width: 8px; height: 8px; background: var(--teal-light); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.7;transform:scale(1.3)} }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    color: white; font-weight: 700; margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .hero h1 em { color: #64b5f6; font-style: normal; }
+  .hero p {
+    color: rgba(255,255,255,0.82); font-size: 1.1rem; font-weight: 300;
+    margin-bottom: 36px; max-width: 480px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-wa {
+    background: var(--whatsapp); color: white;
+    font-weight: 600; font-size: 1rem;
+    padding: 16px 32px; border-radius: 50px;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: var(--transition); border: none; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+  }
+  .btn-wa:hover { background: var(--whatsapp-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(37,211,102,0.5); }
+
+  .btn-outline {
+    background: transparent; color: white;
+    font-weight: 600; font-size: 1rem;
+    padding: 16px 32px; border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.5);
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: var(--transition); cursor: pointer;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 40px;
+  }
+  .stat { text-align: left; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: white; font-weight: 700; }
+  .stat-label { color: rgba(255,255,255,0.65); font-size: 0.8rem; font-weight: 400; }
+
+  .hero-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px; padding: 32px;
+    color: white;
+  }
+  .hero-card h3 { color: white; margin-bottom: 20px; font-size: 1.3rem; }
+  .quick-links { display: flex; flex-direction: column; gap: 12px; }
+  .quick-link {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.08); border-radius: 12px;
+    padding: 14px 18px; transition: var(--transition); cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .quick-link:hover { background: rgba(255,255,255,0.16); transform: translateX(4px); }
+  .ql-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .ql-text { flex: 1; }
+  .ql-text strong { display: block; font-size: 0.9rem; font-weight: 600; }
+  .ql-text span { font-size: 0.75rem; color: rgba(255,255,255,0.65); }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 14px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--blue); border-radius: 2px; }
+
+  .section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 18px; }
+  .section-sub { color: var(--text-body); font-size: 1.05rem; max-width: 560px; font-weight: 300; }
+
+  /* ── ABOUT ── */
+  .about { background: var(--off-white); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-imgs {
+    position: relative; height: 480px;
+  }
+  .about-img-main {
+    position: absolute; left: 0; top: 0;
+    width: 75%; height: 85%; border-radius: 20px;
+    overflow: hidden; box-shadow: var(--shadow-lg);
+  }
+  .about-img-accent {
+    position: absolute; right: 0; bottom: 0;
+    width: 50%; height: 55%; border-radius: 16px;
+    overflow: hidden; box-shadow: var(--shadow-md);
+    border: 4px solid white;
+  }
+  .about-badge {
+    position: absolute; left: 24px; bottom: 80px; z-index: 2;
+    background: white; border-radius: 14px; padding: 16px 20px;
+    box-shadow: var(--shadow-md);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .about-badge-icon { font-size: 28px; }
+  .about-badge strong { display: block; font-size: 1.2rem; font-weight: 700; color: var(--navy); }
+  .about-badge span { font-size: 0.75rem; color: var(--mid-gray); }
+
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .af {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: white; padding: 16px; border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .af-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--accent); color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .af-text strong { display: block; font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+  .af-text span { font-size: 0.78rem; color: var(--mid-gray); }
+
+  /* ── SERVICES ── */
+  .services { background: white; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .service-card {
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-sm); transition: var(--transition);
+    border: 1px solid rgba(10,31,61,0.06);
+    background: white; cursor: pointer;
+    display: flex; flex-direction: column;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .service-img {
+    height: 200px; overflow: hidden; position: relative;
+  }
+  .service-img img { height: 100%; transition: transform 0.5s ease; }
+  .service-card:hover .service-img img { transform: scale(1.07); }
+  .service-tag {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--blue); color: white;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 50px;
+  }
+  .service-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .service-body h3 { font-size: 1.1rem; margin-bottom: 10px; }
+  .service-body p { font-size: 0.88rem; color: var(--text-body); flex: 1; margin-bottom: 20px; line-height: 1.6; }
+  .service-btn {
+    background: var(--whatsapp); color: white;
+    border: none; border-radius: 50px;
+    padding: 11px 22px; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: var(--transition);
+    display: flex; align-items: center; gap: 8px; justify-content: center;
+    width: 100%;
+  }
+  .service-btn:hover { background: var(--whatsapp-dark); transform: translateY(-1px); }
+
+  /* ── DOCTORS ── */
+  .doctors { background: var(--off-white); }
+  .doctors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; margin-top: 56px; }
+  .doctor-card {
+    background: white; border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-sm); transition: var(--transition);
+    text-align: center;
+  }
+  .doctor-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .doctor-img { height: 260px; position: relative; overflow: hidden; }
+  .doctor-img img { height: 100%; object-position: top center; transition: transform 0.4s ease; }
+  .doctor-card:hover .doctor-img img { transform: scale(1.04); }
+  .doctor-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(10,31,61,0.7) 0%, transparent 60%);
+  }
+  .doctor-info { padding: 22px; }
+  .doctor-info h3 { font-size: 1.1rem; margin-bottom: 4px; }
+  .doctor-spec { color: var(--blue); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .doctor-exp { font-size: 0.8rem; color: var(--mid-gray); margin-top: 6px; }
+  .doctor-stars { color: #f59e0b; font-size: 0.85rem; margin-top: 8px; }
+
+  /* ── WHY CHOOSE ── */
+  .why { background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 100%); }
+  .why .section-label { color: #64b5f6; }
+  .why .section-label::before { background: #64b5f6; }
+  .why .section-title { color: white; }
+  .why .section-sub { color: rgba(255,255,255,0.7); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 24px; margin-top: 56px; }
+  .why-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius); padding: 32px;
+    transition: var(--transition);
+  }
+  .why-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+  .why-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--blue-light), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 20px;
+  }
+  .why-card h3 { color: white; font-size: 1.05rem; margin-bottom: 10px; }
+  .why-card p { color: rgba(255,255,255,0.65); font-size: 0.88rem; line-height: 1.6; }
+
+  /* ── REVIEWS ── */
+  .reviews { background: white; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 24px; margin-top: 56px; }
+  .review-card {
+    background: var(--off-white); border-radius: var(--radius); padding: 28px;
+    border: 1px solid rgba(10,31,61,0.06);
+    transition: var(--transition);
+    position: relative;
+  }
+  .review-card::before {
+    content: '"'; font-family: 'Playfair Display', serif;
+    font-size: 80px; color: var(--blue); opacity: 0.1;
+    position: absolute; top: 10px; right: 20px; line-height: 1;
+  }
+  .review-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .review-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 14px; }
+  .review-text { font-size: 0.92rem; color: var(--text-body); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 1rem; flex-shrink: 0;
+  }
+  .reviewer-name { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+  .reviewer-date { font-size: 0.75rem; color: var(--mid-gray); }
+  .review-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #e8f5e9; color: var(--teal); font-size: 0.7rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 50px; margin-top: 4px;
+  }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--off-white); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: white; padding: 20px; border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+  }
+  .ci-icon {
+    width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .ci-icon.blue { background: var(--accent); }
+  .ci-icon.green { background: #e8f5e9; }
+  .ci-icon.orange { background: #fff3e0; }
+  .ci-label { font-size: 0.75rem; color: var(--mid-gray); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .ci-value { font-size: 0.95rem; font-weight: 600; color: var(--navy); }
+  .ci-sub { font-size: 0.8rem; color: var(--text-body); margin-top: 2px; }
+
+  .contact-btns { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+  .btn-call {
+    background: var(--blue); color: white; border: none;
+    padding: 14px 28px; border-radius: 50px; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: var(--transition);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    text-align: center;
+  }
+  .btn-call:hover { background: var(--navy); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(21,101,192,0.35); }
+
+  .map-container {
+    border-radius: 20px; overflow: hidden; height: 360px;
+    box-shadow: var(--shadow-md);
+  }
+  .map-container iframe { width: 100%; height: 100%; border: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 60px 0 30px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+    margin-bottom: 48px;
+  }
+  .footer-brand p { color: rgba(255,255,255,0.6); font-size: 0.88rem; margin-top: 16px; line-height: 1.7; max-width: 280px; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-logo-icon {
+    width: 38px; height: 38px; background: linear-gradient(135deg, var(--blue-light), var(--teal));
+    border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 18px;
+  }
+  .footer-logo-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: white; font-weight: 700; }
+
+  .footer-col h4 { color: white; font-size: 0.95rem; margin-bottom: 18px; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+  .footer-col a, .footer-col p {
+    display: block; color: rgba(255,255,255,0.55); font-size: 0.85rem;
+    margin-bottom: 10px; transition: var(--transition);
+  }
+  .footer-col a:hover { color: #64b5f6; padding-left: 4px; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-bottom p { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; transition: var(--transition); cursor: pointer;
+  }
+  .social-btn:hover { background: var(--blue-light); color: white; }
+
+  /* ── STICKY WA ── */
+  .wa-sticky {
+    position: fixed; bottom: 28px; right: 28px; z-index: 900;
+    background: var(--whatsapp); color: white;
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+    cursor: pointer; transition: var(--transition);
+    animation: wa-bounce 3s ease-in-out infinite;
+  }
+  .wa-sticky:hover { transform: scale(1.12); box-shadow: 0 10px 36px rgba(37,211,102,0.6); }
+  @keyframes wa-bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  .wa-tooltip {
+    position: absolute; right: 72px; top: 50%; transform: translateY(-50%);
+    background: var(--navy); color: white; font-size: 0.78rem; font-weight: 600;
+    padding: 7px 14px; border-radius: 8px; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: var(--transition);
+  }
+  .wa-sticky:hover .wa-tooltip { opacity: 1; }
+  .wa-tooltip::after {
+    content: ''; position: absolute; left: 100%; top: 50%; transform: translateY(-50%);
+    border: 6px solid transparent; border-left-color: var(--navy);
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up-d1 { transition-delay: 0.1s; }
+  .fade-up-d2 { transition-delay: 0.2s; }
+  .fade-up-d3 { transition-delay: 0.3s; }
+
+  /* ── HOURS BANNER ── */
+  .hours-banner {
+    background: var(--blue); color: white;
+    padding: 12px 24px; text-align: center;
+    font-size: 0.85rem; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hours-banner a { color: white; font-weight: 700; text-decoration: underline; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    section { padding: 70px 0; }
+    nav { display: none; }
+    .hamburger { display: flex; }
+    .header-cta { display: none; }
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .about-inner { grid-template-columns: 1fr; }
+    .about-imgs { height: 300px; margin-bottom: 0; }
+    .about-img-main { width: 80%; height: 100%; }
+    .about-img-accent { width: 45%; height: 50%; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-stats { gap: 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about-features { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .why-grid, .reviews-grid, .doctors-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HOURS BANNER -->
+<div class="hours-banner">
+  🕐 Mon–Sat: 8:00 AM – 9:00 PM &nbsp;|&nbsp; Sun: 10:00 AM – 4:00 PM &nbsp;|&nbsp;
+  <span>📞 Emergency Line: <a href="tel:+923001234567">+92 300 123 4567</a></span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">✚</div>
+      <div>
+        <span class="logo-text">MedCare Clinic</span>
+        <span class="logo-sub">Medical &amp; Dental Centre</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="https://wa.me/923001234567?text=Hello%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" class="header-cta">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Book Appointment
+    </a>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#doctors" onclick="toggleMenu()">Doctors</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="https://wa.me/923001234567" target="_blank" class="btn-wa" style="justify-content:center;margin-top:8px;">📲 Book via WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1800&q=80&auto=format&fit=crop" alt="Doctor consulting patient in modern clinic">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge"><span></span> Accepting New Patients</div>
+      <h1>Trusted Healthcare for <em>You</em> and Your Family</h1>
+      <p>Professional Medical &amp; Dental Care with Modern Facilities — compassionate doctors committed to your health and well-being.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/923001234567?text=Hello%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" class="btn-wa">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book Appointment Now
+        </a>
+        <a href="#services" class="btn-outline">View Services →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat"><div class="stat-num">8K+</div><div class="stat-label">Patients Treated</div></div>
+        <div class="stat"><div class="stat-num">6</div><div class="stat-label">Expert Doctors</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Quick Book by Service</h3>
+      <div class="quick-links">
+        <a href="https://wa.me/923001234567?text=I%20need%20General%20Consultation" target="_blank" class="quick-link">
+          <div class="ql-icon" style="background:rgba(21,101,192,0.2)">🩺</div>
+          <div class="ql-text"><strong>General Consultation</strong><span>Available Today</span></div>
+          <span>→</span>
+        </a>
+        <a href="https://wa.me/923001234567?text=I%20need%20a%20Dental%20Checkup" target="_blank" class="quick-link">
+          <div class="ql-icon" style="background:rgba(0,137,123,0.2)">🦷</div>
+          <div class="ql-text"><strong>Dental Checkup</strong><span>Same-Day Slots</span></div>
+          <span>→</span>
+        </a>
+        <a href="https://wa.me/923001234567?text=I%20need%20Emergency%20Care" target="_blank" class="quick-link">
+          <div class="ql-icon" style="background:rgba(229,57,53,0.2)">🚨</div>
+          <div class="ql-text"><strong>Emergency Care</strong><span>Walk-in Welcome</span></div>
+          <span>→</span>
+        </a>
+        <a href="https://wa.me/923001234567?text=I%20need%20a%20Braces%20consultation" target="_blank" class="quick-link">
+          <div class="ql-icon" style="background:rgba(245,158,11,0.2)">✨</div>
+          <div class="ql-text"><strong>Braces / Orthodontics</strong><span>Free Consultation</span></div>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-imgs fade-up">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1666214280577-5b9c8c0a5ea9?w=800&q=80&auto=format&fit=crop" alt="Doctor examining patient">
+        </div>
+        <div class="about-img-accent">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffbb172e08c?w=600&q=80&auto=format&fit=crop" alt="Dental treatment in progress">
+        </div>
+        <div class="about-badge">
+          <span class="about-badge-icon">🏆</span>
+          <div>
+            <strong>Top-Rated Clinic</strong>
+            <span>4.9 ★ — 600+ Google Reviews</span>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up fade-up-d1">
+        <div class="section-label">About MedCare Clinic</div>
+        <h2 class="section-title">Patient-First Care Since 2012</h2>
+        <p class="section-sub">MedCare Clinic is a fully integrated general medical and dental centre serving families across the community. Our experienced team of physicians and dental specialists combines compassionate care with modern diagnostic and treatment technology.</p>
+        <p style="margin-top:16px;font-size:0.92rem;color:var(--text-body);">We believe every patient deserves personalised attention, clear communication, and treatment that respects their time and comfort. From routine check-ups to advanced dental procedures, we deliver quality healthcare under one roof — affordable, accessible, and always patient-focused.</p>
+        <div class="about-features" style="margin-top:32px;">
+          <div class="af"><div class="af-icon">🔬</div><div class="af-text"><strong>Modern Equipment</strong><span>Latest diagnostic tools</span></div></div>
+          <div class="af"><div class="af-icon">👨‍⚕️</div><div class="af-text"><strong>Experienced Team</strong><span>Board-certified doctors</span></div></div>
+          <div class="af"><div class="af-icon">🧼</div><div class="af-text"><strong>Sterile Environment</strong><span>International hygiene standards</span></div></div>
+          <div class="af"><div class="af-icon">💳</div><div class="af-text"><strong>Affordable Plans</strong><span>Flexible payment options</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto;" class="fade-up">
+      <div class="section-label">Our Services</div>
+      <h2 class="section-title">Comprehensive Medical &amp; Dental Treatments</h2>
+      <p class="section-sub" style="margin:0 auto;">Each service is delivered by specialist doctors using the latest equipment — book any treatment instantly via WhatsApp.</p>
+    </div>
+    <div class="services-grid">
+
+      <!-- 1 General Consultation -->
+      <div class="service-card fade-up">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=600&q=80&auto=format&fit=crop" alt="Doctor-patient consultation">
+          <div class="service-tag">Medical</div>
+        </div>
+        <div class="service-body">
+          <h3>General Consultation</h3>
+          <p>Comprehensive assessment of your health with diagnosis, prescription, and referral guidance by our experienced general physicians.</p>
+          <a href="https://wa.me/923001234567?text=I%20need%20a%20General%20Consultation" target="_blank" class="service-btn">
+            📲 Book via WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- 2 Dental Checkup -->
+      <div class="service-card fade-up fade-up-d1">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80&auto=format&fit=crop" alt="Dentist examining patient teeth">
+          <div class="service-tag">Dental</div>
+        </div>
+        <div class="service-body">
+          <h3>Dental Checkup</h3>
+          <p>Thorough oral examination including X-rays, gum assessment, and early detection of cavities, decay, or alignment issues.</p>
+          <a href="https://wa.me/923001234567?text=I%20need%20a%20Dental%20Checkup" target="_blank" class="service-btn">📲 Book via WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- 3 Teeth Cleaning -->
+      <div class="service-card fade-up fade-up-d2">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80&auto=format&fit=crop" alt="Teeth cleaning scaling and polishing procedure">
+          <div class="service-tag">Dental</div>
+        </div>
+        <div class="service-body">
+          <h3>Teeth Cleaning (Scaling &amp; Polishing)</h3>
+          <p>Professional removal of plaque, tartar, and surface stains using ultrasonic scalers — leaving your teeth clean, smooth, and fresh.</p>
+          <a href="https://wa.me/923001234567?text=I%20need%20Teeth%20Cleaning" target="_blank" class="service-btn">📲 Book via WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- 4 Root Canal -->
+      <div class="service-card fade-up">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffbb172e08c?w=600&q=80&auto=format&fit=crop" alt="Root canal treatment procedure">
+          <div class="service-tag">Dental</div>
+        </div>
+        <div class="service-body">
+          <h3>Root Canal Treatment</h3>
+          <p>Pain-free infected pulp removal with modern rotary endodontics — saving your natural tooth while eliminating infection and pain.</p>
+          <a href="https://wa.me/923001234567?text=I%20need%20Root%20Canal%20Treatment" target="_blank" class="service-btn">📲 Book via WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- 5 Tooth Extraction -->
+      <div class="service-card fade-up fade-up-d1">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&q=80&auto=format&fit=crop" alt="Tooth extraction procedure">
+          <div class="service-tag">Dental</div>
+        </div>
+        <div class="service-body">
+          <h3>Tooth Extraction</h3>
+          <p>Safe, gentle removal of damaged, impacted, or overcrowded teeth under local anaesthesia — minimising discomfort and recovery time.</p>
+          <a href="https://wa.me/923001234567?text=I%20need%20Tooth%20Extraction" target="_blank" class="service-btn">📲 Book via WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- 6 Fillings -->
+      <div class="service-card fade-up fade-up-d2">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1579684453401-33b59beb7eef?w=600&q=80&auto=format&fit=crop" alt="Dental filling composite tooth-coloured">
+          <div class="service-tag">Dental</div>
+        </div>
+        <div class="service-body">
+          <h3>Fillings</h3>
+          <p>Tooth-coloured composite fillings that restore damaged or decayed teeth — strong, durable, and virtually invisible for a natural look.</p>
+          <a href="https://wa.me/923001234567?text=I%20need%20Dental%20Fillings" target="_blank" class="service-btn">📲 Book via WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- 7 Braces -->
+      <div class="service-card fade-up">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&q=80&auto=format&fit=crop" alt="Orthodontic braces being fitted">
+          <div class="service-tag">Orthodontics</div>
+        </div>
+        <div class="service-body">
+          <h3>Braces / Orthodontics</h3>
+          <p>Traditional metal braces, ceramic braces, and clear aligners to correct misaligned teeth — personalized treatment plans for all ages.</p>
+          <a href="https://wa.me/923001234567?text=I%20need%20Braces%20or%20Orthodontics%20consultation" target="_blank" class="service-btn">📲 Book via WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- 8 Dental Implants -->
+      <div class="service-card fade-up fade-up-d1">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80&auto=format&fit=crop" alt="Dental implant procedure">
+          <div class="service-tag">Implants</div>
+        </div>
+        <div class="service-body">
+          <h3>Dental Implants</h3>
+          <p>Permanent titanium implants that replace missing teeth — looks, feels, and functions exactly like your natural tooth. Lifetime solution.</p>
+          <a href="https://wa.me/923001234567?text=I%20need%20Dental%20Implants" target="_blank" class="service-btn">📲 Book via WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- 9 Emergency Care -->
+      <div class="service-card fade-up fade-up-d2">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1612531386530-97286d97c2d2?w=600&q=80&auto=format&fit=crop" alt="Emergency medical care team in action">
+          <div class="service-tag" style="background:#e53935;">Emergency</div>
+        </div>
+        <div class="service-body">
+          <h3>Emergency Care</h3>
+          <p>Immediate medical and dental emergency response — available 7 days a week. No appointment needed. Walk in anytime.</p>
+          <a href="https://wa.me/923001234567?text=EMERGENCY%20-%20I%20need%20immediate%20care" target="_blank" class="service-btn" style="background:#e53935;">🚨 Emergency WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- 10 Oral Surgery -->
+      <div class="service-card fade-up">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=600&q=80&auto=format&fit=crop" alt="Oral surgery procedure with specialist team">
+          <div class="service-tag">Surgery</div>
+        </div>
+        <div class="service-body">
+          <h3>Oral Surgery</h3>
+          <p>Specialist surgical procedures including wisdom tooth removal, jaw corrections, cyst removal — performed with precision and care.</p>
+          <a href="https://wa.me/923001234567?text=I%20need%20Oral%20Surgery%20consultation" target="_blank" class="service-btn">📲 Book via WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- 11 Whitening -->
+      <div class="service-card fade-up fade-up-d1">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?w=600&q=80&auto=format&fit=crop" alt="Teeth whitening treatment">
+          <div class="service-tag">Cosmetic</div>
+        </div>
+        <div class="service-body">
+          <h3>Whitening Treatment</h3>
+          <p>Professional in-chair teeth whitening that removes deep stains — achieve a noticeably brighter smile in a single session.</p>
+          <a href="https://wa.me/923001234567?text=I%20need%20Teeth%20Whitening" target="_blank" class="service-btn">📲 Book via WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- 12 Preventive Care -->
+      <div class="service-card fade-up fade-up-d2">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80&auto=format&fit=crop" alt="Preventive health checkup blood test">
+          <div class="service-tag">Preventive</div>
+        </div>
+        <div class="service-body">
+          <h3>Preventive Care</h3>
+          <p>Routine health screenings, blood tests, vaccinations, and wellness assessments — stay ahead of illness with proactive care.</p>
+          <a href="https://wa.me/923001234567?text=I%20need%20Preventive%20Care%20checkup" target="_blank" class="service-btn">📲 Book via WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doctors" id="doctors">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto;" class="fade-up">
+      <div class="section-label">Our Specialists</div>
+      <h2 class="section-title">Meet Our Expert Medical Team</h2>
+      <p class="section-sub" style="margin:0 auto;">Experienced, compassionate, and dedicated to your health — our team brings years of specialist expertise to every patient.</p>
+    </div>
+    <div class="doctors-grid" style="margin-top:56px;">
+
+      <div class="doctor-card fade-up">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80&auto=format&fit=crop&face" alt="Dr. Ahmed Raza">
+          <div class="doctor-overlay"></div>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Ahmed Raza</h3>
+          <div class="doctor-spec">General Physician</div>
+          <div class="doctor-exp">MBBS, FCPS — 14 Years Experience</div>
+          <div class="doctor-stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="doctor-card fade-up fade-up-d1">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80&auto=format&fit=crop" alt="Dr. Sara Malik">
+          <div class="doctor-overlay"></div>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Sara Malik</h3>
+          <div class="doctor-spec">Dental Surgeon</div>
+          <div class="doctor-exp">BDS, MCPS — 10 Years Experience</div>
+          <div class="doctor-stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="doctor-card fade-up fade-up-d2">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80&auto=format&fit=crop" alt="Dr. Usman Farooq">
+          <div class="doctor-overlay"></div>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Usman Farooq</h3>
+          <div class="doctor-spec">Orthodontist</div>
+          <div class="doctor-exp">BDS, MSc Ortho — 8 Years Experience</div>
+          <div class="doctor-stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="doctor-card fade-up fade-up-d3">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=500&q=80&auto=format&fit=crop" alt="Dr. Ayesha Siddiqui">
+          <div class="doctor-overlay"></div>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Ayesha Siddiqui</h3>
+          <div class="doctor-spec">Oral &amp; Maxillofacial Surgeon</div>
+          <div class="doctor-exp">BDS, FCPS — 12 Years Experience</div>
+          <div class="doctor-stars">★★★★★</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto;" class="fade-up">
+      <div class="section-label">Why MedCare</div>
+      <h2 class="section-title">Why Thousands Choose Us</h2>
+      <p class="section-sub" style="margin:0 auto;color:rgba(255,255,255,0.7);">We combine clinical excellence with genuine care for every patient who walks through our doors.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon">🔬</div>
+        <h3>Modern Medical Equipment</h3>
+        <p>Digital X-rays, 3D dental imaging, and the latest diagnostic tools for accurate, fast results.</p>
+      </div>
+      <div class="why-card fade-up fade-up-d1">
+        <div class="why-icon">🧼</div>
+        <h3>Hygienic &amp; Sterile Environment</h3>
+        <p>Strict infection control protocols, autoclave sterilisation, and WHO-standard cleanliness at every station.</p>
+      </div>
+      <div class="why-card fade-up fade-up-d2">
+        <div class="why-icon">👨‍⚕️</div>
+        <h3>Experienced Specialists</h3>
+        <p>Our team includes FCPS and MCPS-qualified doctors with decades of combined clinical experience.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🚨</div>
+        <h3>Emergency Support 7 Days</h3>
+        <p>Dental and medical emergencies handled promptly — walk in without an appointment any day of the week.</p>
+      </div>
+      <div class="why-card fade-up fade-up-d1">
+        <div class="why-icon">💚</div>
+        <h3>Patient Comfort Priority</h3>
+        <p>Gentle treatment techniques, painless injections, and a calm environment to make every visit stress-free.</p>
+      </div>
+      <div class="why-card fade-up fade-up-d2">
+        <div class="why-icon">💰</div>
+        <h3>Affordable Treatment Plans</h3>
+        <p>Transparent pricing, installment options, and no hidden charges — quality care that fits your budget.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto;" class="fade-up">
+      <div class="section-label">Patient Reviews</div>
+      <h2 class="section-title">What Our Patients Say</h2>
+      <p class="section-sub" style="margin:0 auto;">Real experiences shared by real patients — we're proud of the trust our community places in us.</p>
+    </div>
+    <div class="reviews-grid">
+
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The root canal I had been dreading was completely painless. Dr. Sara was incredibly gentle and explained every step. The clinic is spotless and the staff very professional. Highly recommended!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">FN</div>
+          <div>
+            <div class="reviewer-name">Fatima Nawaz</div>
+            <div class="reviewer-date">March 2025</div>
+            <div class="review-badge">✓ Verified Patient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-d1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Brought my whole family here for checkups. Dr. Ahmed took his time with each of us, never rushed. The kids especially felt comfortable. Modern equipment and very clean environment — we won't go anywhere else."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">ZA</div>
+          <div>
+            <div class="reviewer-name">Zubair Ahmed</div>
+            <div class="reviewer-date">February 2025</div>
+            <div class="review-badge">✓ Verified Patient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-d2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I got my braces here and the whole process was smooth from start to finish. Dr. Usman is fantastic — very knowledgeable and always available to answer questions. The result is beyond what I expected."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">MR</div>
+          <div>
+            <div class="reviewer-name">Maria Rasheed</div>
+            <div class="reviewer-date">January 2025</div>
+            <div class="review-badge">✓ Verified Patient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Had a dental emergency at night and they responded on WhatsApp immediately. Got seen first thing next morning. The extraction was quick and the aftercare advice was thorough. Amazing service!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">HK</div>
+          <div>
+            <div class="reviewer-name">Hassan Khan</div>
+            <div class="reviewer-date">April 2025</div>
+            <div class="review-badge">✓ Verified Patient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-d1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Teeth whitening done in one session — brilliant results. The clinic looks premium but the pricing is very fair. Booking via WhatsApp was the easiest part. Very satisfied overall."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">SA</div>
+          <div>
+            <div class="reviewer-name">Sana Ali</div>
+            <div class="reviewer-date">March 2025</div>
+            <div class="review-badge">✓ Verified Patient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-d2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"As someone with severe dental anxiety, I was really nervous. The entire team was so reassuring and patient. They used a numbing gel before the injection — I felt nothing. Will definitely come back!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">IQ</div>
+          <div>
+            <div class="reviewer-name">Imran Qureshi</div>
+            <div class="reviewer-date">February 2025</div>
+            <div class="review-badge">✓ Verified Patient</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="fade-up" style="margin-bottom:56px;">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Visit or Contact Us Today</h2>
+      <p class="section-sub">Walk in or book ahead — we're here for you every day of the week.</p>
+    </div>
+    <div class="contact-inner">
+      <div>
+        <div class="contact-info">
+          <div class="contact-item fade-up">
+            <div class="ci-icon blue">📍</div>
+            <div>
+              <div class="ci-label">Our Location</div>
+              <div class="ci-value">MedCare Clinic, Main Boulevard</div>
+              <div class="ci-sub">Gulshan-e-Iqbal, Karachi, Pakistan</div>
+            </div>
+          </div>
+          <div class="contact-item fade-up fade-up-d1">
+            <div class="ci-icon green">📞</div>
+            <div>
+              <div class="ci-label">Phone &amp; WhatsApp</div>
+              <div class="ci-value">+92 300 123 4567</div>
+              <div class="ci-sub">Available for calls &amp; WhatsApp booking</div>
+            </div>
+          </div>
+          <div class="contact-item fade-up fade-up-d2">
+            <div class="ci-icon orange">🕐</div>
+            <div>
+              <div class="ci-label">Working Hours</div>
+              <div class="ci-value">Mon–Sat: 8:00 AM – 9:00 PM</div>
+              <div class="ci-sub">Sunday: 10:00 AM – 4:00 PM</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-btns" style="margin-top:24px;">
+          <a href="https://wa.me/923001234567?text=Hello%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" class="btn-wa" style="justify-content:center;">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Book Appointment via WhatsApp
+          </a>
+          <a href="tel:+923001234567" class="btn-call">📞 Call Us Now</a>
+        </div>
+      </div>
+      <div class="map-container fade-up fade-up-d1">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.5!2d67.0822!3d24.9056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU0JzIwLjIiTiA2N8KwMDQnNTYuMCJF!5e0!3m2!1sen!2s!4v1234567890"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="MedCare Clinic Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">✚</div>
+          <span class="footer-logo-text">MedCare Clinic</span>
+        </div>
+        <p>Trusted General Medical &amp; Dental Care for families across Karachi since 2012. Compassionate doctors, modern equipment, patient-first approach.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Our Doctors</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">General Consultation</a>
+        <a href="#services">Dental Checkup</a>
+        <a href="#services">Root Canal</a>
+        <a href="#services">Braces &amp; Orthodontics</a>
+        <a href="#services">Dental Implants</a>
+        <a href="#services">Emergency Care</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📍 Main Boulevard, Gulshan-e-Iqbal, Karachi</p>
+        <p>📞 +92 300 123 4567</p>
+        <p>🕐 Mon–Sat: 8am – 9pm</p>
+        <p>🕐 Sun: 10am – 4pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MedCare Clinic. All rights reserved. | Designed for patient care excellence.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" title="Facebook">f</a>
+        <a href="#" class="social-btn" title="Instagram">📷</a>
+        <a href="https://wa.me/923001234567" target="_blank" class="social-btn" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY WHATSAPP -->
+<a href="https://wa.me/923001234567?text=Hello%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" class="wa-sticky" title="Book via WhatsApp">
+  <div class="wa-tooltip">Book Appointment</div>
+  <svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Mobile nav toggle
+  function toggleMenu() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  // Scroll animation observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Add active class to header on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('header').style.boxShadow = 
+      window.scrollY > 10 ? '0 4px 24px rgba(10,31,61,0.1)' : 'none';
+  });
+</script>
+</body>
+</html>
